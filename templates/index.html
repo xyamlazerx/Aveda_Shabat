@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <title>השבת אבידה</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Video Background -->
+    <video autoplay muted loop class="bg-video">
+        <source src="{{ url_for('static', filename='network2.mp4') }}" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <!-- Card -->
+    <div class="card">
+        <h1>השבת אבידה</h1>
+        <p>מערכת פשוטה לדיווח וחיפוש פריטים אבודים</p>
+        <div class="btn-container">
+            <a href="/report" class="btn">➕ הוסף פריט אבוד</a>
+            <a href="/search" class="btn">🔍 חיפוש פריט אבוד</a>
+        </div>
+    </div>
+
+    <!-- Background Audio -->
+    <audio id="bg-audio" loop>
+        <source src="{{ url_for('static', filename='background.mp3') }}" type="audio/mpeg">
+    </audio>
+    <button id="audio-btn" class="audio-btn">🔊</button>
+
+    <!-- Audio Script -->
+    <script>
+        const audio = document.getElementById('bg-audio');
+        const btn = document.getElementById('audio-btn');
+
+        btn.addEventListener('click', () => {
+            if(audio.paused){
+                audio.play();
+                btn.textContent = '🔇';
+            } else {
+                audio.pause();
+                btn.textContent = '🔊';
+            }
+        });
+    </script>
+    <div class="last-items">
+        <h2>פריטים אחרונים שדווחו</h2>
+        <ul>
+            {% for item in last_items %}
+                <li>
+                    <strong>{{ item.item_name }}</strong> 
+                    (סוג: {{ item.type }}) <br>
+                    מיקום: {{ item.location }}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+</body>
+</html>

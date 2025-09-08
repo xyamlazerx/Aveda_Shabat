@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <title>דיווח פריט אבוד</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Video Background -->
+    <video autoplay muted loop class="bg-video">
+        <source src="{{ url_for('static', filename='network2.mp4') }}" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <div class="card">
+        <h1>📢 דיווח פריט אבוד</h1>
+        <form method="POST" class="form-container">
+            <input type="text" name="item_name" placeholder="שם הפריט" class="placeholder-center">
+            <input type="text" name="location" placeholder="איפה נמצא" class="placeholder-center">
+            <input type="text" name="description" placeholder="תיאור הפריט" class="placeholder-center">
+            <input type="text" name="date" placeholder="תאריך מציאה" class="placeholder-center">
+            <input type="text" name="contact" placeholder="פרטי יצירת קשר" class="placeholder-center">
+
+            <label for="type">סוג הפריט:</label>
+            <select name="type" class="select-center" id="type">
+                <option value="ציוד אלקטרוני">ציוד אלקטרוני</option>
+                <option value="ארנקים / מפתחות / תיקים">ארנקים / מפתחות / תיקים</option>
+                <option value="כסף">כסף</option>
+                <option value="ביגוד">ביגוד</option>
+                <option value="מסמכים">מסמכים</option>
+                <option value="אחר">אחר</option>
+            </select>
+
+            <button type="submit" class="btn">שליחה</button>
+        </form>
+
+        <div class="btn-container">
+            <a href="/" class="btn secondary">⬅ חזרה לדף הבית</a>
+        </div>
+    </div>
+
+    <!-- Background Audio -->
+    <audio id="bg-audio" loop>
+        <source src="{{ url_for('static', filename='background.mp3') }}" type="audio/mpeg">
+    </audio>
+    <button id="audio-btn" class="audio-btn">🔊</button>
+
+    <script>
+        const audio = document.getElementById('bg-audio');
+        const btn = document.getElementById('audio-btn');
+
+        btn.addEventListener('click', () => {
+            if(audio.paused){
+                audio.play();
+                btn.textContent = '🔇';
+            } else {
+                audio.pause();
+                btn.textContent = '🔊';
+            }
+        });
+    </script>
+</body>
+</html>

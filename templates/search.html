@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <title>חיפוש פריט אבוד</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Video Background -->
+    <video autoplay muted loop class="bg-video">
+        <source src="{{ url_for('static', filename='network2.mp4') }}" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <div class="card">
+        <h1>🔍 חיפוש פריט אבוד</h1>
+        <div class="search-container">
+            <!-- טופס משולב: חיפוש לפי שם וסינון לפי סוג -->
+            <form method="POST" class="filter-box">
+                <input type="text" name="query" placeholder="הכנס שם הפריט" class="placeholder-center">
+                <label for="type">חפש לפי סוג:</label>
+                <select name="type" id="type" class="select-center">
+                    <option value="">בחר סוג</option>
+                    <option value="ציוד אלקטרוני">ציוד אלקטרוני</option>
+                    <option value="ארנקים / מפתחות / תיקים">ארנקים / מפתחות / תיקים</option>
+                    <option value="כסף">כסף</option>
+                    <option value="ביגוד">ביגוד</option>
+                    <option value="מסמכים">מסמכים</option>
+                    <option value="אחר">אחר</option>
+                </select>
+                <button type="submit">חפש</button>
+            </form>
+        </div>
+
+        {% if results %}
+        <h2>תוצאות:</h2>
+        <ul>
+            {% for item in results %}
+                <li>
+                    <strong>{{ item.item_name }}</strong> 
+                    (סוג: {{ item.type }}) <br>
+                    מיקום: {{ item.location }} <br>
+                    תיאור: {{ item.description }} <br>
+                    תאריך מציאה: {{ item.date }} <br> 
+                    פרטי יצירת קשר: {{ item.contact }}
+                </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <div class="btn-container">
+            <a href="/" class="btn secondary">⬅ חזרה לדף הבית</a>
+        </div>
+    </div>
+
+    <!-- Background Audio -->
+    <audio id="bg-audio" loop>
+        <source src="{{ url_for('static', filename='background.mp3') }}" type="audio/mpeg">
+    </audio>
+    <button id="audio-btn" class="audio-btn">🔊</button>
+
+    <script>
+        const audio = document.getElementById('bg-audio');
+        const btn = document.getElementById('audio-btn');
+
+        btn.addEventListener('click', () => {
+            if(audio.paused){
+                audio.play();
+                btn.textContent = '🔇';
+            } else {
+                audio.pause();
+                btn.textContent = '🔊';
+            }
+        });
+    </script>
+</body>
+</html>
